@@ -1,0 +1,41 @@
+# Python
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Node / Next.js
+node_modules/
+nexora-frontend/.next/
+nexora-frontend/out/
+.next/
+npm-debug.log*
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+!nexora-frontend/.env.local.example
+*.pem
+*.key
+
+# Runtime Data, Databases & Logs
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.log
+*.jsonl
+conversations/
+screenshots/
+browser_profile/
+dist/
+*.zip
+*.bak

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="merev-teal-icon" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2DD4BF" />
+      <stop offset="50%" stop-color="#14B8A6" />
+      <stop offset="100%" stop-color="#0D9488" />
+    </linearGradient>
+  </defs>
+  <!-- Background optimized for dark and light browser tab chrome -->
+  <rect width="48" height="48" rx="12" fill="#061214" />
+  <path d="M24 6 L40 15 L40 33 L24 42 L8 33 L8 15 Z" stroke="url(#merev-teal-icon)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.5" />
+  <path d="M15 32 L15 16 L24 28 L33 16 L33 32" stroke="url(#merev-teal-icon)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="15" cy="16" r="2.5" fill="#2DD4BF" />
+  <circle cx="33" cy="16" r="2.5" fill="#14B8A6" />
+  <circle cx="24" cy="28" r="3" fill="#5EEAD4" />
+  <circle cx="15" cy="32" r="2" fill="#14B8A6" />
+  <circle cx="33" cy="32" r="2" fill="#0D9488" />
+  <circle cx="24" cy="28" r="1.2" fill="#FFFFFF" />
+</svg>

@@ -1,0 +1,12 @@
+# MEREV Optional Local Document, Media & Web Integrations
+beautifulsoup4==4.14.3
+ddgs==9.11.3
+duckduckgo-search
+faster-whisper==1.2.1
+pdf2image
+playwright==1.60.0
+pypdf==6.7.5
+python-docx
+watchdog
+youtube-transcript-api==1.2.4
+yt-dlp

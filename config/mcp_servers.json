@@ -1,0 +1,15 @@
+{
+  "mcp_servers": {
+    "mock_example": {
+      "command": "python",
+      "args": ["tests/mcp/mock_mcp_server.py"],
+      "env": {},
+      "cwd": null,
+      "enabled": false,
+      "auto_start": false,
+      "timeout_seconds": 15.0,
+      "required_capability": "mcp_execute",
+      "allowed_directories": []
+    }
+  }
+}

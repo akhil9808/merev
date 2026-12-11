@@ -1,0 +1,436 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Clean accessible base element defaults that work with Tailwind */
+  button {
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    outline: none;
+    background: transparent;
+    border: none;
+    transition: all 0.15s ease-in-out;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  input, select, textarea {
+    color: #e2e8f0;
+    font: inherit;
+    outline: none;
+    background-color: #0E1520;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.15s ease-in-out;
+  }
+
+  select {
+    background-color: #0E1520;
+  }
+
+  select option {
+    background-color: #0B1019;
+    color: #e2e8f0;
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: rgba(148, 163, 184, 0.5);
+  }
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--nexora-void);
+  color: var(--nexora-text);
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Scrollbar ─────────────────────────────── */
+::-webkit-scrollbar { width: 3px; height: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ─── Selection ─────────────────────────────── */
+::selection {
+  background: rgba(124, 58, 237, 0.3);
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* ─── Typography ────────────────────────────── */
+.font-display {
+  font-family: 'Syne', sans-serif;
+}
+
+/* ─── Glassmorphism ─────────────────────────── */
+.glass {
+  background: var(--nexora-surface);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 0.5px solid var(--nexora-border);
+}
+
+.glass-mid {
+  background: var(--nexora-surface-mid);
+  backdrop-filter: blur(32px) saturate(200%);
+  -webkit-backdrop-filter: blur(32px) saturate(200%);
+  border: 0.5px solid var(--nexora-border-mid);
+}
+
+.glass-heavy {
+  background: rgba(7, 5, 15, 0.85);
+  backdrop-filter: blur(48px) saturate(220%);
+  -webkit-backdrop-filter: blur(48px) saturate(220%);
+  border: 0.5px solid var(--nexora-border-mid);
+}
+
+/* ─── Neural glow effects ───────────────────── */
+.neural-glow-violet {
+  box-shadow:
+    0 0 20px var(--neural-violet-glow),
+    0 0 60px rgba(124, 58, 237, 0.12),
+    inset 0 0 20px rgba(124, 58, 237, 0.05);
+}
+
+.neural-glow-blue {
+  box-shadow:
+    0 0 20px var(--neural-blue-glow),
+    0 0 60px rgba(59, 130, 246, 0.1),
+    inset 0 0 20px rgba(59, 130, 246, 0.04);
+}
+
+.neural-glow-cyan {
+  box-shadow:
+    0 0 20px var(--neural-cyan-glow),
+    0 0 40px rgba(6, 182, 212, 0.08);
+}
+
+/* ─── React Flow overrides ──────────────────── */
+.react-flow__renderer { background: transparent !important; }
+.react-flow__controls-button {
+  background: rgba(0, 0, 0, 0.7) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  color: rgba(255, 255, 255, 0.4) !important;
+  fill: rgba(255, 255, 255, 0.4) !important;
+}
+.react-flow__controls-button:hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+}
+.react-flow__minimap { background: rgba(0, 0, 0, 0.4) !important; }
+.react-flow__edge-path { stroke: rgba(255, 255, 255, 0.1) !important; }
+
+/* ─── Animations ────────────────────────────── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-up-sm {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fade-down {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; }
+  50%       { opacity: 1; }
+}
+
+@keyframes pulse-ring {
+  0%   { transform: scale(1);   opacity: 0.7; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(var(--orbit-r, 60px)) rotate(0deg); }
+  to   { transform: rotate(360deg) translateX(var(--orbit-r, 60px)) rotate(-360deg); }
+}
+
+@keyframes scan-line {
+  from { transform: translateY(-100%); }
+  to   { transform: translateY(100vh); }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.008); }
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes shimmer-h {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes node-ping {
+  0%   { transform: scale(1);   opacity: 1; }
+  70%  { transform: scale(2.8); opacity: 0; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+
+@keyframes activity-bar {
+  0%, 100% { transform: scaleY(0.3); }
+  50%       { transform: scaleY(1); }
+}
+
+@keyframes corner-extend {
+  from { width: 0; height: 0; opacity: 0; }
+  to   { width: 18px; height: 18px; opacity: 1; }
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-6px); }
+}
+
+.animate-fade-up {
+  animation: fade-up var(--duration-slow) var(--ease-out-expo) both;
+}
+
+.animate-fade-up-sm {
+  animation: fade-up-sm var(--duration-mid) var(--ease-out-expo) both;
+}
+
+.animate-fade-in {
+  animation: fade-in var(--duration-slow) ease both;
+}
+
+.animate-fade-down {
+  animation: fade-down var(--duration-mid) var(--ease-out-expo) both;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-breathe {
+  animation: breathe 6s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float-y 4s ease-in-out infinite;
+}
+
+.animate-ticker {
+  animation: ticker-scroll 28s linear infinite;
+}
+
+/* ─── Chat panel transitions ────────────────── */
+.brain-container {
+  will-change: transform;
+  transition:
+    transform var(--duration-cinematic) var(--ease-out-expo);
+}
+
+.chat-panel {
+  will-change: transform, opacity;
+  transition:
+    transform var(--duration-cinematic) var(--ease-out-expo),
+    opacity var(--duration-slow) ease;
+}
+
+/* ─── Chat input ────────────────────────────── */
+.chat-input {
+  background: var(--nexora-surface);
+  border: 0.5px solid var(--nexora-border-mid);
+  color: var(--nexora-text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+  outline: none;
+  resize: none;
+  transition: border-color var(--duration-fast) ease,
+              box-shadow var(--duration-fast) ease;
+}
+
+.chat-input:focus {
+  border-color: rgba(124, 58, 237, 0.5);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.08);
+}
+
+.chat-input::placeholder {
+  color: var(--nexora-text-low);
+}
+
+/* ─── HUD corner brackets ───────────────────── */
+.hud-bracket {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+.hud-bracket-tl {
+  top: 0; left: 0;
+  border-top: 1px solid rgba(124, 58, 237, 0.5);
+  border-left: 1px solid rgba(124, 58, 237, 0.5);
+}
+
+.hud-bracket-tr {
+  top: 0; right: 0;
+  border-top: 1px solid rgba(124, 58, 237, 0.5);
+  border-right: 1px solid rgba(124, 58, 237, 0.5);
+}
+
+.hud-bracket-bl {
+  bottom: 0; left: 0;
+  border-bottom: 1px solid rgba(124, 58, 237, 0.5);
+  border-left: 1px solid rgba(124, 58, 237, 0.5);
+}
+
+.hud-bracket-br {
+  bottom: 0; right: 0;
+  border-bottom: 1px solid rgba(124, 58, 237, 0.5);
+  border-right: 1px solid rgba(124, 58, 237, 0.5);
+}
+
+/* ─── Region labels ─────────────────────────── */
+.region-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--nexora-text-low);
+  transition: color var(--duration-fast) ease;
+}
+
+.region-label:hover {
+  color: var(--nexora-text-mid);
+}
+
+/* ─── Shimmer text ──────────────────────────── */
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.3) 0%,
+    rgba(255,255,255,0.8) 40%,
+    rgba(255,255,255,0.3) 100%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer-h 4s linear infinite;
+}
+
+/* ─── Activity equalizer bars ───────────────── */
+.eq-bar {
+  transform-origin: bottom;
+  animation: activity-bar var(--bar-dur, 1.1s) var(--bar-delay, 0s) ease-in-out infinite;
+}
+
+/* ─── Neural pathway lines (SVG) ────────────── */
+.pathway-line {
+  stroke-dasharray: 6 4;
+  animation: dash-flow 3s linear infinite;
+}
+
+@keyframes dash-flow {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: -100; }
+}
+
+/* ─── Fog drift animations (new) ───────────────── */
+@keyframes fog-drift-a {
+  0%   { transform: translate(0%,   0%)   scale(1);    opacity: 1; }
+  33%  { transform: translate(4%,  -3%)   scale(1.08); opacity: 0.7; }
+  66%  { transform: translate(-3%,  4%)   scale(0.95); opacity: 1; }
+  100% { transform: translate(0%,   0%)   scale(1);    opacity: 1; }
+}
+
+@keyframes fog-drift-b {
+  0%   { transform: translate(0%,  0%)  scale(1);    opacity: 1; }
+  40%  { transform: translate(-5%, 4%)  scale(1.12); opacity: 0.6; }
+  75%  { transform: translate(3%, -3%)  scale(0.92); opacity: 0.9; }
+  100% { transform: translate(0%,  0%)  scale(1);    opacity: 1; }
+}
+
+/* ─── Thinking pulse (new) ─────────────────────── */
+@keyframes thinking-pulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.05); }
+}
+
+.animate-thinking {
+  animation: thinking-pulse 2.2s ease-in-out infinite;
+}
+
+/* ─── Trace appear (new) ───────────────────────── */
+@keyframes trace-appear {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.animate-trace {
+  animation: trace-appear 380ms var(--ease-out-expo) both;
+}
+
+html,
+body,
+#__next {
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #03020a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Remove blue highlight on mobile */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: #03020a !important;
+}
+
+canvas {
+  background: #03020a !important;
+}

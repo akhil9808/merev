@@ -1,0 +1,53 @@
+# Nexora canonical default configuration.
+#
+# This file contains safe, non-secret baseline configuration only.
+# Secrets MUST be supplied through environment variables.
+#
+# Precedence:
+# CLI > Environment > Profile > Defaults > Built-in constants
+
+runtime:
+  thread_pool_size: 4
+  timeout_seconds: 30
+  graceful_shutdown_timeout_seconds: 30
+
+planner:
+  max_decomposition_depth: 5
+  max_plan_steps: 50
+  graph_validation_enabled: true
+
+reflection:
+  enabled: true
+  quality_threshold: 0.7
+  max_reflection_attempts: 3
+
+learning:
+  enabled: true
+  auto_learning_enabled: true
+  consolidation_interval_seconds: 7200
+
+memory:
+  enabled: true
+  persistence_enabled: true
+  text_embedding_model: all-MiniLM-L6-v2
+  image_embedding_model: clip-ViT-B-32
+  chunk_size_chars: 1000
+  chunk_overlap_chars: 100
+
+  min_ocr_text_len: 30
+  relationship_similarity_threshold: 0.75
+  relationship_temporal_window_days: 7
+  relationship_entity_overlap_threshold: 0.5
+  chroma_fetch_limit: 100
+logging:
+  level: INFO
+  structured: true
+
+security:
+  sanitize_secrets: true
+
+feature_flags: {}
+
+execution:
+  max_retries: 3
+  retry_delay_seconds: 1.0

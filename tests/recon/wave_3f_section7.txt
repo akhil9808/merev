@@ -1,0 +1,109 @@
+﻿# ================================================================
+# 7. VERIFY LEGACY HINT DID NOT BECOME KNOWLEDGE
+# ================================================================
+
+banner("7. VERIFY LEGACY HINT SOURCE-GROUNDING")
+
+# IMPORTANT:
+#
+# The legacy extraction is intentionally retained in candidate metadata
+# for provenance/debugging.
+#
+# Therefore we MUST NOT search the entire serialized candidate for the
+# legacy text.
+#
+# The actual knowledge boundary is:
+#
+#     candidate.claim
+#     candidate.subject
+#     evidence.supporting_content
+#
+# The legacy hint is allowed in:
+#
+#     candidate.metadata["legacy_extracted_lesson"]
+#
+# because that is contextual provenance, not learned evidence.
+
+legacy_text = LEGACY_HINT.lower()
+
+candidate_claim = str(
+    getattr(candidate, "claim", "")
+).lower()
+
+candidate_subject = str(
+    getattr(candidate, "subject", "")
+).lower()
+
+if legacy_text in candidate_claim:
+    fail(
+        "UNSUPPORTED LEGACY HINT APPEARS IN candidate.claim.\n"
+        "The legacy lesson must never become the learned claim."
+    )
+
+if legacy_text in candidate_subject:
+    fail(
+        "UNSUPPORTED LEGACY HINT APPEARS IN candidate.subject.\n"
+        "The legacy lesson must never become the learned subject."
+    )
+
+evidence = getattr(candidate, "evidence", ()) or ()
+
+for evidence_index, evidence_item in enumerate(
+    evidence,
+    start=1,
+):
+    supporting_content = str(
+        getattr(
+            evidence_item,
+            "supporting_content",
+            "",
+        )
+    ).lower()
+
+    if legacy_text in supporting_content:
+        fail(
+            "UNSUPPORTED LEGACY HINT APPEARS IN "
+            f"evidence #{evidence_index} supporting_content.\n"
+            "Evidence must contain source material only."
+        )
+
+print(
+    "Legacy hint is NOT present in candidate.claim: PASS"
+)
+
+print(
+    "Legacy hint is NOT present in candidate.subject: PASS"
+)
+
+print(
+    "Legacy hint is NOT present in evidence.supporting_content: PASS"
+)
+
+# Confirm that the legacy hint remains available ONLY as metadata.
+candidate_metadata = getattr(
+    candidate,
+    "metadata",
+    {},
+) or {}
+
+stored_legacy_hint = str(
+    candidate_metadata.get(
+        "legacy_extracted_lesson",
+        "",
+    )
+).strip()
+
+if stored_legacy_hint != LEGACY_HINT:
+    fail(
+        "Expected legacy extraction provenance was not preserved "
+        "in candidate.metadata."
+    )
+
+print(
+    "Legacy hint preserved as provenance metadata: PASS"
+)
+
+print()
+print(
+    "SOURCE-GROUNDING BOUNDARY: PASS"
+)

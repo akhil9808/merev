@@ -1,0 +1,33 @@
+# Nexora production profile.
+#
+# Production uses stricter runtime behavior and reduced
+# diagnostic verbosity.
+#
+# Credentials and secrets MUST NOT be stored in this file.
+# They MUST be injected through environment variables.
+
+logging:
+  level: WARNING
+  structured: true
+
+runtime:
+  thread_pool_size: 4
+  timeout_seconds: 30
+  graceful_shutdown_timeout_seconds: 30
+
+reflection:
+  enabled: true
+
+learning:
+  enabled: true
+  auto_learning_enabled: true
+
+memory:
+  enabled: true
+  persistence_enabled: true
+
+security:
+  sanitize_secrets: true
+
+feature_flags:
+  production_mode: true

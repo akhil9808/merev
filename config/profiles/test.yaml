@@ -1,0 +1,28 @@
+# Nexora testing profile.
+#
+# Testing is optimized for deterministic CI execution,
+# isolated state, and predictable resource usage.
+#
+# This file MUST NOT contain secrets.
+
+logging:
+  level: WARNING
+  structured: true
+
+runtime:
+  thread_pool_size: 2
+  timeout_seconds: 10
+
+reflection:
+  enabled: true
+  max_reflection_attempts: 1
+
+learning:
+  enabled: false
+  auto_learning_enabled: false
+
+memory:
+  persistence_enabled: false
+
+feature_flags:
+  test_mode: true

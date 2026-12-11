@@ -1,0 +1,52 @@
+class KnowledgeGapAnalyzer:
+
+    def __init__(self):
+
+        print(
+            "[KnowledgeGapAnalyzer] Ready"
+        )
+
+    # ---------------------------------------------------------
+    # ANALYZE
+    # ---------------------------------------------------------
+
+    def analyze(
+        self,
+        cognition_result: dict,
+    ) -> list:
+
+        gaps = []
+
+        thought = cognition_result.get(
+            "thought",
+            {}
+        )
+
+        if not thought.get(
+            "memory_results"
+        ):
+
+            gaps.append(
+                "retrieval reasoning"
+            )
+
+        if not thought.get(
+            "query_concepts"
+        ):
+
+            gaps.append(
+                "semantic understanding"
+            )
+
+        if not thought.get(
+            "synthesis",
+            {}
+        ).get(
+            "concepts"
+        ):
+
+            gaps.append(
+                "knowledge synthesis"
+            )
+
+        return gaps

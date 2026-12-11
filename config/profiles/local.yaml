@@ -1,0 +1,15 @@
+# Nexora local developer override profile.
+#
+# This profile provides safe developer-specific overrides.
+#
+# IMPORTANT:
+# Never place API keys, passwords, tokens, credentials,
+# or other secrets in this file.
+#
+# Secrets MUST be supplied through environment variables.
+
+logging:
+  level: DEBUG
+
+feature_flags:
+  local_mode: true

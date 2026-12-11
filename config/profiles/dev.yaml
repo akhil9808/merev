@@ -1,0 +1,24 @@
+# Nexora development profile.
+#
+# Development is optimized for local debugging,
+# verbose diagnostics, and development-safe behavior.
+#
+# This file MUST NOT contain secrets.
+
+logging:
+  level: DEBUG
+  structured: true
+
+runtime:
+  thread_pool_size: 4
+  timeout_seconds: 60
+
+reflection:
+  enabled: true
+
+learning:
+  enabled: true
+  auto_learning_enabled: true
+
+feature_flags:
+  development_mode: true
