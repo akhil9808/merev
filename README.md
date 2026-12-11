@@ -73,7 +73,7 @@ python scripts/merev_launcher.pyw --stop
 
 ## Configuration
 
-Copy `.env.example` to `.env` (and `nexora-frontend/.env.local.example` to `nexora-frontend/.env.local` if customizing ports). Key variables:
+Copy .env.example to .env (optional frontend overrides in nexora-frontend/.env.local: NEXT_PUBLIC_API_URL, NEXT_PUBLIC_CORE_WS_URL, NEXT_PUBLIC_OBS_WS_URL). Key variables:
 - `OLLAMA_BASE_URL` (default `http://127.0.0.1:11434`)
 - `MEREV_STAGE_B_POLICY` (`adaptive` default; `strict_6gb` for strict 6 GB gate)
 - `MEREV_CORS_ORIGINS` (loopback origins)
